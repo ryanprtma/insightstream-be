@@ -22,6 +22,7 @@ export class ChatController {
       res.json(result);
     } catch (err) {
       if (err instanceof AiServiceUnavailableError) {
+        console.error("AI service unreachable:", err.cause ?? err);
         res.status(503).json({ error: "Asisten AI sedang tidak tersedia. Coba lagi sebentar lagi." });
         return;
       }
@@ -53,6 +54,7 @@ export class ChatController {
       stream = await this.handleChatMessage.executeStream(sessionId, message.trim());
     } catch (err) {
       if (err instanceof AiServiceUnavailableError) {
+        console.error("AI service unreachable:", err.cause ?? err);
         res.status(503).json({ error: "Asisten AI sedang tidak tersedia. Coba lagi sebentar lagi." });
         return;
       }
