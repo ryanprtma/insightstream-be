@@ -1,6 +1,6 @@
 name: CI
 
-# Runs on every PR and on pushes to main. Railway is connected to this repo
+# Runs on every PR and on pushes to main. The hosting platform is connected to this repo
 # with "Wait for CI" enabled, so main only deploys once these jobs pass.
 on:
   pull_request:
